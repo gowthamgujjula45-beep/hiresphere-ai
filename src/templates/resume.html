@@ -9,6 +9,8 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
 
 <body>
@@ -55,7 +57,9 @@
                 <br><br>
 
                 <button type="submit" class="analyze-btn">
-                    Analyze Resume
+                    <span class="btn-sparkle">✦</span>
+                    <span class="btn-text">Analyze Resume</span>
+                    <span class="btn-spinner"></span>
                 </button>
 
             </form>

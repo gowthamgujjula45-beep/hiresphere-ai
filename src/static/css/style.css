@@ -348,3 +348,61 @@ select:focus {
     background: linear-gradient(135deg, #1d4ed8, #6d28d9);
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
 }
+
+/* ===== HireSphere AI Generate Buttons ===== */
+
+.analyze-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 30px;
+    min-width: 220px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed, #9333ea);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(99, 102, 241, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.analyze-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px rgba(124, 58, 237, 0.45);
+}
+
+.analyze-btn:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.analyze-btn .btn-sparkle {
+    font-size: 19px;
+}
+
+.analyze-btn .btn-spinner {
+    display: none;
+    width: 17px;
+    height: 17px;
+    border: 2px solid rgba(255,255,255,0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: btn-spin 0.7s linear infinite;
+}
+
+.analyze-btn.is-loading .btn-spinner {
+    display: inline-block;
+}
+
+.analyze-btn.is-loading .btn-sparkle {
+    display: none;
+}
+
+@keyframes btn-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
