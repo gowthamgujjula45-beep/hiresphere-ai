@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Recommendations | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Job Match Results</h2>
+
+        <p>Here are the jobs matching your resume.</p>
+
+        {% if jobs %}
+
+            <section class="job-results">
+
+                {% for job in jobs %}
+
+                    <div class="feature-card job-card">
+
+                        <h3>{{ job.jobtitle }}</h3>
+
+                        <p>
+                            <strong>Company:</strong>
+                            {{ job.company }}
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            {{ job.joblocation_address }}
+                        </p>
+
+                        <p>
+                            <strong>Skills:</strong>
+                            {{ job.skills }}
+                        </p>
+
+                        <p>
+                            <strong>Experience:</strong>
+                            {{ job.experience }}
+                        </p>
+
+                        <div class="match-score">
+                            Similarity Score:
+                            {{ "%.2f"|format(job.match_score) }}%
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <p>No matching jobs found.</p>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/jobs" class="back-link">
+            ← Search Again
+        </a>
+
+        <br><br>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+        <p class="note">
+            Similarity scores represent text similarity,
+            not the probability of getting hired.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+
+</html>

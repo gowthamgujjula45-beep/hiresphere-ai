@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Gap Detector | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Skill Gap Detector</h2>
+
+        <a href="/" class="back-home-btn">
+            ← Back to Home
+        </a>
+
+        <p>Discover your existing skills and identify missing skills.</p>
+
+        <section class="feature-card resume-box">
+
+            <form action="/skills" method="POST">
+
+                <label for="target_role">
+                    Select Your Target Job Role
+                </label>
+
+                <br><br>
+
+                <select name="target_role" id="target_role" required>
+
+                    <option value="">Choose a job role</option>
+
+                    <option value="Python Developer">
+                        Python Developer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Machine Learning Engineer">
+                        Machine Learning Engineer
+                    </option>
+
+                    <option value="Data Scientist">
+                        Data Scientist
+                    </option>
+
+                    <option value="Accountant">
+                        Accountant
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <label for="resume_text">
+                    Paste Your Resume Text
+                </label>
+
+                <br><br>
+
+                <textarea
+                    id="resume_text"
+                    name="resume_text"
+                    rows="12"
+                    placeholder="Paste your resume text here..."
+                    required></textarea>
+
+                <br><br>
+
+                <button type="submit" class="analyze-btn">
+                    Detect Skill Gap
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+
+</html>

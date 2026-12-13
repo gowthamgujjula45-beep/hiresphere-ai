@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Questions | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Interview Preparation Results</h2>
+
+        <p>
+            Target Role:
+            <strong>{{ target_role }}</strong>
+        </p>
+
+        <p>
+            Category:
+            <strong>{{ category }}</strong>
+        </p>
+
+        <section class="interview-questions">
+
+            {% for item in questions %}
+
+                <div class="feature-card interview-card">
+
+                    <h3>Question {{ loop.index }}</h3>
+
+                    <p class="question-text">
+                        {{ item.question }}
+                    </p>
+
+                    <h4>Suggested Answer</h4>
+
+                    <p class="answer-text">
+                        {{ item.answer }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+        <br>
+
+        <a href="/interview" class="back-link">
+            ← Practice Again
+        </a>
+
+        <br><br>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+
+</html>

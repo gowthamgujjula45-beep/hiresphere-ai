@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Roadmap Results | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Your Career Roadmap</h2>
+
+        <p>
+            Target Role:
+            <strong>{{ target_role }}</strong>
+        </p>
+
+        <section class="feature-card roadmap-summary">
+
+            <h3>Your Current Skill Match</h3>
+
+            <div class="percentage">
+                {{ "%.2f"|format(match_percentage) }}%
+            </div>
+
+            <p>Skills already identified in your resume.</p>
+
+        </section>
+
+        <section class="feature-card roadmap-summary">
+
+            <h3>Matched Skills</h3>
+
+            {% if matched_skills %}
+
+                <ul class="skill-list">
+                    {% for skill in matched_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>No matching skills identified.</p>
+
+            {% endif %}
+
+        </section>
+
+        <section class="feature-card roadmap-summary">
+
+            <h3>Skills to Learn</h3>
+
+            {% if missing_skills %}
+
+                <ul class="skill-list">
+                    {% for skill in missing_skills %}
+                        <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+
+            {% else %}
+
+                <p>Great! No missing skills identified.</p>
+
+            {% endif %}
+
+        </section>
+
+        <h2 class="roadmap-heading">Your Learning Journey</h2>
+
+        {% if roadmap_steps %}
+
+            <section class="roadmap-steps">
+
+                {% for step in roadmap_steps %}
+
+                    <div class="feature-card roadmap-card">
+
+                        <h3>Step {{ step.step }}: {{ step.skill }}</h3>
+
+                        <p>{{ step.learning_goal }}</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="feature-card">
+                <p>
+                    No additional learning steps are required
+                    based on the detected missing skills.
+                </p>
+            </section>
+
+        {% endif %}
+
+        <br>
+
+        <a href="/roadmap" class="back-link">
+            ← Generate Another Roadmap
+        </a>
+
+        <br><br>
+
+        <a href="/" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+
+</html>

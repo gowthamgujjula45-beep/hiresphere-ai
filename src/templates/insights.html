@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Insights | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Career Insights Dashboard</h2>
+
+        <a href="/" class="back-home-btn">
+            ← Back to Home
+        </a>
+
+        <p>Explore job market information from our available dataset.</p>
+
+        <section class="feature-card insight-total">
+
+            <h3>Total Job Listings</h3>
+
+            <div class="percentage">
+                {{ total_jobs }}
+            </div>
+
+        </section>
+
+        <section class="insight-section">
+
+            <div class="feature-card insight-card">
+
+                <h3>Popular Job Roles</h3>
+
+                {% for name, count in popular_jobs.items() %}
+
+                    <div class="insight-row">
+                        <span>{{ name }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+
+                {% else %}
+
+                    <p>No job data available.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="feature-card insight-card">
+
+                <h3>Top Hiring Locations</h3>
+
+                {% for name, count in top_locations.items() %}
+
+                    <div class="insight-row">
+                        <span>{{ name }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+
+                {% else %}
+
+                    <p>No location data available.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="feature-card insight-card">
+
+                <h3>Most Listed Skills</h3>
+
+                {% for name, count in top_skills.items() %}
+
+                    <div class="insight-row">
+                        <span>{{ name }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+
+                {% else %}
+
+                    <p>No skill data available.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="feature-card insight-card">
+
+                <h3>Experience Distribution</h3>
+
+                {% for name, count in experience_data.items() %}
+
+                    <div class="insight-row">
+                        <span>{{ name }}</span>
+                        <strong>{{ count }}</strong>
+                    </div>
+
+                {% else %}
+
+                    <p>No experience data available.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <p class="note">
+            Insights are based on the historical Naukri dataset
+            included with this project. They do not represent
+            live job market statistics.
+        </p>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+.venv/
+.venv_clean/
+.venv_test/
+__pycache__/
+*.pyc
+.env
+ngrok.exe/
+
+data/raw/
+
+data/processed/
+
+models/*.pkl

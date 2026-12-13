@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analyzer | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>HireSphere AI</h1>
+        <p>Your Intelligent Career Assistant</p>
+    </header>
+
+    <main>
+
+        <h2>Resume Analyzer</h2>
+
+        <a href="/" class="back-home-btn">
+            ← Back to Home
+        </a>
+
+        <p>
+            Upload your resume to analyze your skills,
+            identify your career category and understand your profile.
+        </p>
+
+        <section class="feature-card resume-box">
+
+            <h3>Upload Your Resume</h3>
+
+            <form action="/resume" method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="resume">
+                    Choose your resume (PDF format)
+                </label>
+
+                <br><br>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf"
+                    required
+                >
+
+                <br><br>
+
+                <button type="submit" class="analyze-btn">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+    </footer>
+
+</body>
+</html>

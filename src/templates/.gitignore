@@ -1,0 +1,15 @@
+
+# Python virtual environments
+.venv/
+.venv_clean/
+.venv_test/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# ngrok
+ngrok.exe/

@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Match Finder | HireSphere AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>HireSphere AI</h1>
+    <p>Your Intelligent Career Assistant</p>
+</header>
+
+<main>
+
+    <h2>Job Match Finder</h2>
+
+    <a href="/" class="back-home-btn">
+        ← Back to Home
+    </a>
+
+    <p>Discover job opportunities matching your resume skills.</p>
+
+    <section class="feature-card resume-box">
+
+        <h3>Find Your Matching Jobs</h3>
+
+        <form action="/jobs" method="POST">
+
+            <label for="resume_text">Paste Your Resume Text</label>
+
+            <br><br>
+
+            <textarea
+                id="resume_text"
+                name="resume_text"
+                rows="10"
+                placeholder="Enter your resume text here..."
+                required></textarea>
+
+            <br><br>
+
+            <button type="submit" class="analyze-btn">
+                Find Matching Jobs
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+</footer>
+
+</body>
+</html>
