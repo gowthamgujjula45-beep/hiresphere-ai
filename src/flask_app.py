@@ -1,3 +1,4 @@
+
 from src.career_insights import (
     load_dataset,
     get_popular_jobs,
@@ -5,13 +6,7 @@ from src.career_insights import (
     get_top_skills,
     get_experience_distribution
 )
-from src.career_insights import (
-    load_dataset,
-    get_popular_jobs,
-    get_top_locations,
-    get_top_skills,
-    get_experience_distribution
-)
+
 from src.interview_prep import INTERVIEW_QUESTIONS
 from flask import Flask, render_template, request
 from pypdf import PdfReader
@@ -79,7 +74,7 @@ def resume():
 
 
 # =====================================
-# JOB MATCH FINDER
+# JOB MATCH FINDER - ALL INDIA
 # =====================================
 
 @app.route("/jobs", methods=["GET", "POST"])
@@ -95,9 +90,10 @@ def jobs():
             return "Please enter your resume text."
 
         try:
+
             result = recommend_jobs(
                 resume_text,
-                top_n=5
+                top_n=20
             )
 
             jobs_list = result.to_dict(
@@ -139,6 +135,7 @@ def skills():
             return "Please select a valid job role."
 
         try:
+
             matched_skills, missing_skills, match_percentage = detect_skill_gap(
                 resume_text,
                 target_role
@@ -182,6 +179,7 @@ def roadmap():
             return "Please select a valid job role."
 
         try:
+
             matched_skills, missing_skills, match_percentage = detect_skill_gap(
                 resume_text,
                 target_role
@@ -205,7 +203,6 @@ def roadmap():
             return f"Career roadmap error: {error}"
 
     return render_template("roadmap.html")
-
 
 
 # =====================================
@@ -265,6 +262,7 @@ def interview():
 
     return render_template("interview.html")
 
+
 # =====================================
 # CAREER INSIGHTS
 # =====================================
@@ -273,6 +271,7 @@ def interview():
 def insights():
 
     try:
+
         jobs = load_dataset()
 
         popular_jobs = get_popular_jobs(
@@ -303,10 +302,15 @@ def insights():
     except Exception as error:
         return f"Career insights error: {error}"
 
+
 # =====================================
 # RUN FLASK APPLICATION
 # =====================================
 
 if __name__ == "__main__":
 
-   app.run(host="0.0.0.0", port=5001, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=5001,
+        debug=True
+    )

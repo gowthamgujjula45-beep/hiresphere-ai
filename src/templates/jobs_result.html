@@ -25,6 +25,10 @@
 
         <p>Here are the jobs matching your resume.</p>
 
+        <p>
+            <strong>Job Source:</strong> Youth4work
+        </p>
+
         {% if jobs %}
 
             <section class="job-results">
@@ -52,13 +56,41 @@
 
                         <p>
                             <strong>Experience:</strong>
-                            {{ job.experience }}
+                            {{ job.experience or "Not specified" }}
                         </p>
 
+                        {% if job.posted %}
+                            <p>
+                                <strong>Posted:</strong>
+                                {{ job.posted }}
+                            </p>
+                        {% endif %}
+
                         <div class="match-score">
-                            Similarity Score:
+
+                            Resume Match:
                             {{ "%.2f"|format(job.match_score) }}%
+
                         </div>
+
+                        {% if job.url %}
+
+                            <a href="{{ job.url }}"
+                               class="apply-now-btn"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                Apply Now →
+
+                            </a>
+
+                        {% else %}
+
+                            <p>
+                                Application link unavailable
+                            </p>
+
+                        {% endif %}
 
                     </div>
 
@@ -74,25 +106,14 @@
 
         <br>
 
-        <a href="/jobs" class="back-link">
-            ← Search Again
+        <a href="/jobs" class="back-home-btn">
+            ← Back to Job Search
         </a>
-
-        <br><br>
-
-        <a href="/" class="back-link">
-            ← Back to Home
-        </a>
-
-        <p class="note">
-            Similarity scores represent text similarity,
-            not the probability of getting hired.
-        </p>
 
     </main>
 
     <footer>
-        <p>© 2026 HireSphere AI | Intelligent Career Platform</p>
+        <p>© 2026 HireSphere AI | Your Intelligent Career Assistant</p>
     </footer>
 
 </body>

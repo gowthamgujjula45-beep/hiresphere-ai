@@ -1,24 +1,204 @@
 
 import re
 import math
-from collections import Counter
-from pathlib import Path
+import json
+import urllib.request
+import urllib.error
 
+from collections import Counter
 import pandas as pd
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DATASET_PATH = PROJECT_ROOT / "career_insights_data.csv"
+# =====================================
+# YOUTH4WORK PUBLIC JOB API
+# =====================================
 
+API_URL = (
+    "https://mcp.youth4work.com/api/v1/public/tools/search_jobs"
+)
+
+
+STOP_WORDS = {
+    "the", "and", "for", "with", "from", "this", "that",
+    "have", "has", "had", "are", "was", "were", "will",
+    "you", "your", "our", "their", "they", "them",
+    "work", "working", "worked", "experience", "years",
+    "year", "knowledge", "good", "strong", "ability",
+    "skills", "skill", "responsible", "developer",
+    "engineer", "team", "project", "projects"
+}
+
+
+# =====================================
+# TEXT CLEANING
+# =====================================
 
 def clean_text(text):
+
     text = str(text).lower()
+
     words = re.findall(r"\b[a-z0-9+#.]+\b", text)
+
     return words
 
 
+# =====================================
+# EXTRACT RESUME KEYWORDS
+# =====================================
+
+def get_search_query(resume_text):
+
+    words = clean_text(resume_text)
+
+    useful_words = [
+        word for word in words
+        if len(word) > 1 and word not in STOP_WORDS
+    ]
+
+    counts = Counter(useful_words)
+
+    keywords = [
+        word for word, count in counts.most_common(5)
+    ]
+
+    if not keywords:
+
+        raise ValueError(
+            "Could not identify useful keywords from resume."
+        )
+
+    return keywords
+
+
+# =====================================
+# FETCH REAL JOBS
+# =====================================
+
+def fetch_real_jobs(keywords, page=1):
+
+    all_jobs = []
+
+    seen_jobs = set()
+
+    for keyword in keywords:
+
+        body = {
+            "query": keyword,
+            "type": "full-time",
+            "page": page
+        }
+
+        request_data = json.dumps(body).encode("utf-8")
+
+        request = urllib.request.Request(
+            API_URL,
+            data=request_data,
+            headers={
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            method="POST"
+        )
+
+        try:
+
+            with urllib.request.urlopen(
+                request,
+                timeout=30
+            ) as response:
+
+                response_data = json.loads(
+                    response.read().decode("utf-8")
+                )
+
+            results = response_data.get("results", [])
+
+            print(
+                f"Keyword '{keyword}': {len(results)} jobs found"
+            )
+
+            for job in results:
+
+                job_url = job.get("url", "")
+
+                job_id = job.get("id", "")
+
+                unique_key = (
+                    str(job_id) if job_id
+                    else job_url if job_url
+                    else (
+                        str(job.get("title", "")) +
+                        str(job.get("company", "")) +
+                        str(job.get("city", ""))
+                    )
+                )
+
+                if unique_key in seen_jobs:
+                    continue
+
+                seen_jobs.add(unique_key)
+
+                all_jobs.append({
+
+                    "jobtitle": job.get(
+                        "title", "Not specified"
+                    ),
+
+                    "company": job.get(
+                        "company", "Not specified"
+                    ),
+
+                    "joblocation_address": job.get(
+                        "city", "Location not specified"
+                    ),
+
+                    "skills": job.get(
+                        "skills", "Not specified"
+                    ),
+
+                    "experience": job.get(
+                        "experienceYears", "Not specified"
+                    ),
+
+                    "posted": job.get(
+                        "posted", "Not specified"
+                    ),
+
+                    "url": job_url
+
+                })
+
+        except urllib.error.HTTPError as error:
+
+            print(
+                f"HTTP error for {keyword}: {error.code}"
+            )
+
+        except urllib.error.URLError as error:
+
+            print(
+                f"Connection error for {keyword}: {error.reason}"
+            )
+
+        except json.JSONDecodeError:
+
+            print(
+                f"Invalid API response for {keyword}"
+            )
+
+    print("\nTotal unique jobs collected:", len(all_jobs))
+
+    return all_jobs
+
+
+# =====================================
+# TERM FREQUENCY
+# =====================================
+
 def calculate_tf(words):
+
     counts = Counter(words)
+
     total_words = len(words)
 
     if total_words == 0:
@@ -30,16 +210,24 @@ def calculate_tf(words):
     }
 
 
+# =====================================
+# INVERSE DOCUMENT FREQUENCY
+# =====================================
+
 def calculate_idf(documents):
+
     total_documents = len(documents)
+
     document_frequency = Counter()
 
     for document in documents:
+
         document_frequency.update(set(document))
 
     idf = {}
 
     for word, count in document_frequency.items():
+
         idf[word] = math.log(
             (1 + total_documents) / (1 + count)
         ) + 1
@@ -47,7 +235,12 @@ def calculate_idf(documents):
     return idf
 
 
+# =====================================
+# TF-IDF
+# =====================================
+
 def calculate_tfidf(words, idf):
+
     tf = calculate_tf(words)
 
     return {
@@ -56,7 +249,12 @@ def calculate_tfidf(words, idf):
     }
 
 
+# =====================================
+# COSINE SIMILARITY
+# =====================================
+
 def cosine_similarity(vector1, vector2):
+
     common_words = set(vector1) & set(vector2)
 
     dot_product = sum(
@@ -78,50 +276,42 @@ def cosine_similarity(vector1, vector2):
     return dot_product / (magnitude1 * magnitude2)
 
 
+# =====================================
+# MAIN JOB RECOMMENDATION ENGINE
+# =====================================
+
 def recommend_jobs(resume_text, top_n=5):
 
-    if not DATASET_PATH.exists():
-        raise FileNotFoundError(
-            f"Dataset not found: {DATASET_PATH}"
+    if not resume_text or not resume_text.strip():
+
+        raise ValueError(
+            "Resume text cannot be empty."
         )
 
-    jobs = pd.read_csv(DATASET_PATH, low_memory=False)
+    # Extract keywords
+    keywords = get_search_query(resume_text)
 
-    jobs = jobs.astype(object).where(
-        pd.notna(jobs), ""
-    )
+    print("\nSearching real jobs across India...")
 
-    # Add missing columns for the demo dataset
-    required_columns = [
-        "jobtitle",
-        "skills",
-        "jobdescription",
-        "industry",
-        "experience",
-        "education",
-        "company",
-        "joblocation_address"
-    ]
+    print("Resume keywords:", ", ".join(keywords))
 
-    for column in required_columns:
-        if column not in jobs.columns:
-            jobs[column] = ""
+    # Fetch individual keyword results
+    jobs_list = fetch_real_jobs(keywords)
 
-    # Add demo company names if company is missing
-    if (jobs["company"] == "").all():
-        jobs["company"] = "Demo Company"
+    if not jobs_list:
 
-    columns = [
-        "jobtitle",
-        "skills",
-        "jobdescription",
-        "industry",
-        "experience",
-        "education"
-    ]
+        raise ValueError(
+            "No jobs found for these keywords. "
+            "Try a resume with different skills."
+        )
 
-    jobs["combined_text"] = jobs[columns].astype(str).agg(
-        " ".join, axis=1
+    jobs = pd.DataFrame(jobs_list)
+
+    # Prepare job documents
+    jobs["combined_text"] = (
+        jobs["jobtitle"].astype(str) + " " +
+        jobs["skills"].astype(str) + " " +
+        jobs["experience"].astype(str)
     )
 
     documents = [
@@ -131,19 +321,23 @@ def recommend_jobs(resume_text, top_n=5):
 
     resume_words = clean_text(resume_text)
 
-    if not resume_words:
-        raise ValueError("Resume text cannot be empty.")
-
-    print("Calculating TF-IDF...")
+    print("\nCalculating TF-IDF...")
 
     idf = calculate_idf(documents)
 
-    resume_vector = calculate_tfidf(resume_words, idf)
+    resume_vector = calculate_tfidf(
+        resume_words,
+        idf
+    )
 
     scores = []
 
     for document in documents:
-        job_vector = calculate_tfidf(document, idf)
+
+        job_vector = calculate_tfidf(
+            document,
+            idf
+        )
 
         score = cosine_similarity(
             resume_vector,
@@ -154,6 +348,7 @@ def recommend_jobs(resume_text, top_n=5):
 
     jobs["match_score"] = scores
 
+    # Sort by match score
     jobs = jobs.sort_values(
         by="match_score",
         ascending=False
@@ -165,18 +360,26 @@ def recommend_jobs(resume_text, top_n=5):
         "joblocation_address",
         "skills",
         "experience",
+        "posted",
+        "url",
         "match_score"
     ]
 
-    return jobs[result_columns].head(top_n).reset_index(drop=True)
+    return jobs[result_columns].head(
+        top_n
+    ).reset_index(drop=True)
 
+
+# =====================================
+# DIRECT TESTING
+# =====================================
 
 if __name__ == "__main__":
 
-    print("\n======================================")
-    print("       HIRESPhERE AI")
-    print("    JOB RECOMMENDATION ENGINE")
-    print("======================================")
+    print("\n====================================")
+    print("          HIRESPhERE AI")
+    print("       REAL JOB MATCHING")
+    print("====================================")
 
     print("\nPaste your resume text below.")
     print("Type END on a new line when finished.\n")
@@ -184,6 +387,7 @@ if __name__ == "__main__":
     lines = []
 
     while True:
+
         line = input()
 
         if line.strip().upper() == "END":
@@ -194,24 +398,40 @@ if __name__ == "__main__":
     resume_text = "\n".join(lines)
 
     try:
-        results = recommend_jobs(resume_text)
 
-        print("\n========== TOP JOB RECOMMENDATIONS ==========")
+        results = recommend_jobs(
+            resume_text,
+            top_n=5
+        )
+
+        print("\n========== TOP JOB MATCHES ==========")
 
         for index, job in results.iterrows():
+
             print(f"\nRank: {index + 1}")
+
             print("Job:", job["jobtitle"])
+
             print("Company:", job["company"])
+
             print("Location:", job["joblocation_address"])
+
             print("Skills:", job["skills"])
+
             print("Experience:", job["experience"])
+
+            print("Posted:", job["posted"])
+
             print(
-                "Similarity Score:",
+                "Resume Match:",
                 round(job["match_score"], 2),
                 "%"
             )
 
-        print("\nJob recommendation completed!")
+            print("Apply:", job["url"])
+
+        print("\nJob matching completed!")
 
     except Exception as error:
-        print("Error:", error)
+
+        print("\nError:", error)
