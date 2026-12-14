@@ -303,11 +303,6 @@ def insights():
     except Exception as error:
         return f"Career insights error: {error}"
 
-
-
-       
-
-
 # =====================================
 # RUN FLASK APPLICATION
 # =====================================

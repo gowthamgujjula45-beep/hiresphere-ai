@@ -2,27 +2,22 @@
 import re
 import math
 from collections import Counter
+from pathlib import Path
 
 import pandas as pd
 
-
-from pathlib import Path
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DATASET_PATH = PROJECT_ROOT / "data" / "raw" / "naukri_com-job_sample.csv"
+DATASET_PATH = PROJECT_ROOT / "career_insights_data.csv"
 
 
 def clean_text(text):
-
     text = str(text).lower()
     words = re.findall(r"\b[a-z0-9+#.]+\b", text)
-
     return words
 
 
 def calculate_tf(words):
-
     counts = Counter(words)
     total_words = len(words)
 
@@ -36,7 +31,6 @@ def calculate_tf(words):
 
 
 def calculate_idf(documents):
-
     total_documents = len(documents)
     document_frequency = Counter()
 
@@ -54,7 +48,6 @@ def calculate_idf(documents):
 
 
 def calculate_tfidf(words, idf):
-
     tf = calculate_tf(words)
 
     return {
@@ -64,7 +57,6 @@ def calculate_tfidf(words, idf):
 
 
 def cosine_similarity(vector1, vector2):
-
     common_words = set(vector1) & set(vector2)
 
     dot_product = sum(
@@ -88,10 +80,36 @@ def cosine_similarity(vector1, vector2):
 
 def recommend_jobs(resume_text, top_n=5):
 
+    if not DATASET_PATH.exists():
+        raise FileNotFoundError(
+            f"Dataset not found: {DATASET_PATH}"
+        )
+
     jobs = pd.read_csv(DATASET_PATH, low_memory=False)
+
     jobs = jobs.astype(object).where(
-    pd.notna(jobs), ""
-)
+        pd.notna(jobs), ""
+    )
+
+    # Add missing columns for the demo dataset
+    required_columns = [
+        "jobtitle",
+        "skills",
+        "jobdescription",
+        "industry",
+        "experience",
+        "education",
+        "company",
+        "joblocation_address"
+    ]
+
+    for column in required_columns:
+        if column not in jobs.columns:
+            jobs[column] = ""
+
+    # Add demo company names if company is missing
+    if (jobs["company"] == "").all():
+        jobs["company"] = "Demo Company"
 
     columns = [
         "jobtitle",
@@ -101,10 +119,6 @@ def recommend_jobs(resume_text, top_n=5):
         "experience",
         "education"
     ]
-
-    for column in columns:
-        if column not in jobs.columns:
-            jobs[column] = ""
 
     jobs["combined_text"] = jobs[columns].astype(str).agg(
         " ".join, axis=1
@@ -129,7 +143,6 @@ def recommend_jobs(resume_text, top_n=5):
     scores = []
 
     for document in documents:
-
         job_vector = calculate_tfidf(document, idf)
 
         score = cosine_similarity(
@@ -171,7 +184,6 @@ if __name__ == "__main__":
     lines = []
 
     while True:
-
         line = input()
 
         if line.strip().upper() == "END":
@@ -182,13 +194,11 @@ if __name__ == "__main__":
     resume_text = "\n".join(lines)
 
     try:
-
         results = recommend_jobs(resume_text)
 
         print("\n========== TOP JOB RECOMMENDATIONS ==========")
 
         for index, job in results.iterrows():
-
             print(f"\nRank: {index + 1}")
             print("Job:", job["jobtitle"])
             print("Company:", job["company"])

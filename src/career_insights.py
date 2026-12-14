@@ -5,10 +5,7 @@ import matplotlib.pyplot as plt
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
-DATASET_PATH = (
-    PROJECT_ROOT / "data" / "raw" / "naukri_com-job_sample.csv"
-)
-
+DATASET_PATH = PROJECT_ROOT / "career_insights_data.csv"
 
 def load_dataset():
     if not DATASET_PATH.exists():
