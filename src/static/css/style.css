@@ -1,9 +1,15 @@
 
+/* ==========================================
+   HIRESPHERE AI - MAIN STYLESHEET
+========================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+/* BODY */
 
 body {
     font-family: Arial, sans-serif;
@@ -11,6 +17,8 @@ body {
     color: #F5F6FA;
     min-height: 100vh;
 }
+
+/* HEADER */
 
 header {
     background: #1C2340;
@@ -29,6 +37,8 @@ header p {
     color: #B8C0D9;
 }
 
+/* MAIN */
+
 main {
     max-width: 1100px;
     margin: 50px auto;
@@ -46,6 +56,8 @@ main > p {
     margin-bottom: 35px;
 }
 
+/* FEATURES */
+
 .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -53,11 +65,15 @@ main > p {
 }
 
 .feature-card {
+    display: block;
     background: #1C2340;
     padding: 30px 20px;
     border-radius: 14px;
     border: 1px solid #343D61;
     transition: 0.3s;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
 }
 
 .feature-card:hover {
@@ -76,13 +92,7 @@ main > p {
     line-height: 1.6;
 }
 
-
-.feature-card {
-    display: block;
-    text-decoration: none;
-    color: inherit;
-    cursor: pointer;
-}
+/* FOOTER */
 
 footer {
     text-align: center;
@@ -90,6 +100,8 @@ footer {
     color: #B8C0D9;
     margin-top: 40px;
 }
+
+/* RESUME TEXT */
 
 .resume-text {
     color: #F5F6FA;
@@ -100,6 +112,8 @@ footer {
     line-height: 1.7;
     font-size: 14px;
 }
+
+/* TEXTAREA */
 
 textarea {
     width: 90%;
@@ -120,6 +134,8 @@ textarea:focus {
 button {
     transition: 0.3s;
 }
+
+/* JOB RESULTS */
 
 .job-results {
     display: grid;
@@ -145,6 +161,8 @@ button {
     overflow-wrap: anywhere;
 }
 
+/* MATCH SCORE */
+
 .match-score {
     margin-top: 18px;
     padding: 12px;
@@ -154,11 +172,15 @@ button {
     font-weight: bold;
 }
 
+/* NOTE */
+
 .note {
     color: #B8C0D9;
     font-size: 13px;
     margin-top: 25px;
 }
+
+/* SELECT */
 
 select {
     width: 90%;
@@ -174,6 +196,8 @@ select {
 select:focus {
     outline: 2px solid #7657F6;
 }
+
+/* SKILL RESULT */
 
 .skill-result-card {
     text-align: left;
@@ -207,6 +231,8 @@ select:focus {
     border-radius: 10px;
 }
 
+/* SKILL COLUMNS */
+
 .skill-columns {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -218,6 +244,8 @@ select:focus {
     color: #B8C0D9;
     line-height: 2;
 }
+
+/* ROADMAP */
 
 .roadmap-summary {
     text-align: left;
@@ -256,6 +284,8 @@ select:focus {
     line-height: 1.7;
 }
 
+/* INTERVIEW QUESTIONS */
+
 .interview-questions {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -289,6 +319,8 @@ select:focus {
     color: #B8C0D9;
     line-height: 1.8;
 }
+
+/* CAREER INSIGHTS */
 
 .insight-total {
     padding: 30px;
@@ -329,43 +361,116 @@ select:focus {
 .insight-row strong {
     color: #F5F6FA;
 }
+
+/* PREMIUM BACK TO JOB SEARCH BUTTON */
+
 .back-home-btn {
-    display: inline-block;
-    padding: 12px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 25px;
     margin: 15px 0;
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
-    color: white;
+
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 30px;
-    border: 2px solid #ffffff;
-    font-weight: bold;
-    transition: 0.3s ease;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    border: 2px solid #a78bfa;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 8px rgba(124, 58, 237, 0.4),
+        0 5px 15px rgba(37, 99, 235, 0.3);
+
+    transition: all 0.3s ease;
 }
 
 .back-home-btn:hover {
-    transform: translateY(-3px);
-    background: linear-gradient(135deg, #1d4ed8, #6d28d9);
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #6d28d9, #1d4ed8);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 15px rgba(167, 139, 250, 0.7),
+        0 8px 22px rgba(37, 99, 235, 0.5);
 }
 
-/* ===== HireSphere AI Generate Buttons ===== */
+.back-home-btn:active {
+    transform: scale(0.96);
+}
+
+/* PREMIUM APPLY NOW BUTTON */
+
+.apply-now-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 20px;
+    padding: 13px 30px;
+
+    background: linear-gradient(135deg, #06b6d4, #2563eb);
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    border: 2px solid #67e8f9;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 8px rgba(6, 182, 212, 0.4),
+        0 5px 15px rgba(37, 99, 235, 0.3);
+
+    transition: all 0.3s ease;
+}
+
+.apply-now-btn:hover {
+    background: linear-gradient(135deg, #0891b2, #4f46e5);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 0 15px rgba(103, 232, 249, 0.7),
+        0 8px 22px rgba(37, 99, 235, 0.5);
+}
+
+.apply-now-btn:active {
+    transform: scale(0.96);
+}
+
+/* GENERATE BUTTONS */
 
 .analyze-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
+
     padding: 14px 30px;
     min-width: 220px;
+
     border: none;
     border-radius: 14px;
+
     background: linear-gradient(135deg, #2563eb, #7c3aed, #9333ea);
     color: #ffffff;
+
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
+
     box-shadow: 0 5px 18px rgba(99, 102, 241, 0.3);
+
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -387,9 +492,11 @@ select:focus {
     display: none;
     width: 17px;
     height: 17px;
+
     border: 2px solid rgba(255,255,255,0.4);
     border-top-color: white;
     border-radius: 50%;
+
     animation: btn-spin 0.7s linear infinite;
 }
 
@@ -405,4 +512,515 @@ select:focus {
     to {
         transform: rotate(360deg);
     }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    main {
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    main h2 {
+        font-size: 25px;
+    }
+
+    .job-results {
+        grid-template-columns: 1fr;
+    }
+
+    .apply-now-btn,
+    .back-home-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   HIRESPHERE AI - CINEMATIC OPENING
+========================================== */
+
+#hs-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #202d50 0%,
+            #101426 55%,
+            #080c19 100%
+        );
+
+    overflow: hidden;
+
+    animation: intro-exit 0.45s ease forwards;
+    animation-delay: 2.55s;
+}
+
+/* BACKGROUND GLOW */
+
+#hs-intro::before {
+    content: "";
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    background: rgba(54, 165, 245, 0.13);
+    border-radius: 50%;
+
+    filter: blur(100px);
+}
+
+/* INTRO CONTENT */
+
+.intro-content {
+    position: relative;
+    z-index: 2;
+
+    text-align: center;
+    padding: 25px;
+
+    animation: intro-content-reveal 1s ease both;
+}
+
+/* LOGO */
+
+.intro-logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.logo-circle {
+    width: 95px;
+    height: 95px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        135deg,
+        #06b6d4,
+        #2563eb,
+        #7657f6
+    );
+
+    border: 2px solid #67e8f9;
+
+    box-shadow:
+        0 0 15px rgba(6, 182, 212, 0.6),
+        0 0 45px rgba(37, 99, 235, 0.4);
+
+    animation: logo-reveal 1.2s ease both;
+}
+
+.logo-circle span {
+    font-size: 55px;
+    font-weight: 900;
+    color: white;
+}
+
+/* TITLE */
+
+.intro-title {
+    color: #ffffff;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: 1px;
+
+    animation: text-reveal 1s ease both;
+    animation-delay: 0.3s;
+}
+
+.intro-title span {
+    color: #22d3ee;
+    text-shadow: 0 0 15px rgba(34, 211, 238, 0.6);
+}
+
+/* TAGLINE */
+
+.intro-tagline {
+    color: #b8c3e0;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+
+    animation: text-reveal 1s ease both;
+    animation-delay: 0.6s;
+}
+
+/* LOADING LINE */
+
+.intro-line {
+    width: 230px;
+    height: 4px;
+
+    margin: 35px auto 15px;
+
+    background: #303c5c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.intro-progress {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #06b6d4,
+        #2563eb,
+        #a78bfa
+    );
+
+    border-radius: 20px;
+
+    animation: intro-loading 2.35s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* LOADING TEXT */
+
+.intro-loading {
+    color: #67e8f9;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-top: 15px;
+
+    animation: text-reveal 1s ease both;
+    animation-delay: 0.8s;
+}
+
+/* ANIMATIONS */
+
+@keyframes logo-reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.5) rotate(-15deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes intro-content-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes intro-loading {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+@keyframes intro-exit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .intro-title {
+        font-size: 31px;
+    }
+
+    .intro-tagline {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .logo-circle {
+        width: 80px;
+        height: 80px;
+    }
+
+    .logo-circle span {
+        font-size: 45px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #hs-intro,
+    .intro-content,
+    .logo-circle,
+    .intro-title,
+    .intro-tagline,
+    .intro-loading,
+    .intro-progress {
+        animation: none !important;
+    }
+
+    #hs-intro {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+/* HIRESPHERE AI BRAND LOGO */
+
+.main-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.brand-logo {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    object-fit: contain;
+}
+.brand-logo {
+    width: 100%;
+    max-width: 420px;
+    height: 90px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   HIRESHPERE AI - CINEMATIC LOGO INTRO
+   DURATION: 3 SECONDS
+========================================== */
+
+#hs-cinematic-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #1c2a4b 0%,
+            #101426 55%,
+            #080c19 100%
+        );
+
+    overflow: hidden;
+
+    animation: hs-intro-exit 0.35s ease forwards;
+    animation-delay: 2.65s;
+}
+
+.hs-intro-content {
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+}
+
+/* HEXAGON H SYMBOL */
+
+.hs-intro-symbol {
+    display: block;
+    width: 230px;
+    max-width: 65vw;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto 20px;
+
+    filter:
+        drop-shadow(0 0 12px rgba(0, 195, 255, 0.35));
+
+    animation:
+        hs-symbol-reveal 1s ease-out both,
+        hs-symbol-glow 1.2s ease-in-out 1s 1;
+}
+
+/* BRAND NAME */
+
+.hs-intro-title {
+    color: #ffffff;
+    font-size: 43px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 15px 0 8px;
+
+    opacity: 0;
+    animation: hs-text-reveal 0.7s ease forwards;
+    animation-delay: 1.65s;
+}
+
+.hs-intro-title span {
+    color: #22d3ee;
+}
+
+/* TAGLINE */
+
+.hs-intro-tagline {
+    color: #b8c3e0;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 10px;
+
+    opacity: 0;
+    animation: hs-text-reveal 0.5s ease forwards;
+    animation-delay: 1.9s;
+}
+
+/* LOADING BAR */
+
+.hs-intro-loader {
+    width: 200px;
+    height: 3px;
+    margin: 25px auto;
+
+    background: #303c5c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.hs-intro-progress {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #06b6d4,
+        #2563eb,
+        #a855f7
+    );
+
+    animation: hs-progress 2.5s linear forwards;
+}
+
+/* SYMBOL ANIMATION */
+
+@keyframes hs-symbol-reveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.35) rotate(-15deg);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.08) rotate(3deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+@keyframes hs-symbol-glow {
+    0%, 100% {
+        filter:
+            drop-shadow(0 0 12px rgba(0, 195, 255, 0.35));
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 28px rgba(0, 195, 255, 0.85))
+            drop-shadow(0 0 18px rgba(145, 40, 255, 0.5));
+    }
+}
+
+/* TEXT REVEAL */
+
+@keyframes hs-text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LOADING ANIMATION */
+
+@keyframes hs-progress {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 100%;
+    }
+}
+
+/* EXIT */
+
+@keyframes hs-intro-exit {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .hs-intro-symbol {
+        width: 180px;
+    }
+
+    .hs-intro-title {
+        font-size: 32px;
+    }
+
+    .hs-intro-tagline {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #hs-cinematic-intro {
+        animation: none;
+    }
+
 }
